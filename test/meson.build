@@ -30,7 +30,8 @@ PROJECT_tests = executable('PROJECT_tests',
 	],
 	link_args: native_map_file.format(meson.current_build_dir() + '/PROJECT_tests'),
 	c_args: test_suite_compiler_flags,
-	native: true
+	native: true,
+	build_by_default: meson.is_subproject() == false,
 )
 
 #############################

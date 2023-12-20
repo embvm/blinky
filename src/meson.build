@@ -7,7 +7,8 @@ if get_option('enable-threading') == true
 		dependencies: [
 			blinky_sim_platform_dep
 		],
-		native: true
+		native: true,
+		build_by_default: meson.is_subproject() == false,
 	)
 
 	# We want to build a demo app to test cross compilation on x86_64 with mainline clang
@@ -19,6 +20,7 @@ if get_option('enable-threading') == true
 			dependencies: [
 				blinky_sim_x86_platform_dep
 			],
+			build_by_default: meson.is_subproject() == false,
 		)
 	endif
 
@@ -46,6 +48,7 @@ if host_machine.cpu_family() == 'arm'
 		dependencies: [
 			blinky_nrf52dongle_platform_dep
 		],
+		build_by_default: meson.is_subproject() == false,
 	)
 
 	nrf52_dongle_blinky_hex = custom_target('blinky_dongle.hex',
@@ -87,6 +90,7 @@ if host_machine.cpu_family() == 'arm'
 			framework_threadless_dep,
 			blinky_nrf52dk_platform_dep
 		],
+		build_by_default: meson.is_subproject() == false,
 	)
 
 	nrf52dk_blinky_hex = custom_target('blinky_nrf52dk.hex',
